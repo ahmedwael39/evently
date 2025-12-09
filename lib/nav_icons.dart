@@ -8,6 +8,6 @@ class NavIcons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset('assets/icons/$image',);
+    return SvgPicture.asset('assets/icons/$image',width: 24,height: 24,);
   }
 }
