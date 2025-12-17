@@ -1,5 +1,7 @@
 import 'package:evently/app_theme.dart';
-import 'package:evently/auth/login_screen.dart';
+import 'package:evently/home_screen.dart';
+// import 'package:evently/auth/login_screen.dart';
+// import 'package:evently/tabs/home/home.dart';
 // import 'package:evently/home_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -15,7 +17,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       themeMode: ThemeMode.light,
-      home: LoginScreen(),
+      home: HomeScreen(),
       theme: AppTheme.lightmode,
       darkTheme: AppTheme.darkmode,
     );

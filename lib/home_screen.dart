@@ -1,10 +1,10 @@
 // import 'package:evently/app_theme.dart';
 import 'package:evently/app_theme.dart';
 import 'package:evently/nav_icons.dart';
-import 'package:evently/tabs/home.dart';
-import 'package:evently/tabs/love.dart';
-import 'package:evently/tabs/profile.dart';
-import 'package:evently/tabs/map.dart';
+import 'package:evently/tabs/home/home.dart';
+import 'package:evently/tabs/love/love.dart';
+import 'package:evently/tabs/profile/profile.dart';
+import 'package:evently/tabs/map/map.dart';
 import 'package:flutter/material.dart';
 
 // ignore: must_be_immutable
@@ -62,7 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-    
+
       floatingActionButton: FloatingActionButton(
         onPressed: () {},
         child: Icon(Icons.add, size: 36),
