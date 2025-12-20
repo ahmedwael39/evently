@@ -1,4 +1,4 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
+// import 'package:evently/app_theme.dart';
 import 'package:evently/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -25,10 +25,11 @@ class TabItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 8,horizontal: 16),
+      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
       decoration: BoxDecoration(
-        color: isselected ? selectedbackground : Colors.transparent,
-        border: isselected ? null : Border.all(color: unselectedforground),
+        borderRadius: BorderRadius.circular(25),
+        color: isselected ? selectedbackground : selectedforground,
+        border: isselected ? null:  Border.all(color: AppTheme.white),
       ),
       child: Row(
         children: [
@@ -40,14 +41,11 @@ class TabItem extends StatelessWidget {
           Gap(8),
           Text(
             labal,
-            style:
-                TextStyle(
-                  color: AppTheme.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ).copyWith(
-                  color: isselected ? selectedforground : unselectedforground,
-                ),
+            style: TextStyle(
+              color: isselected ? selectedforground : unselectedforground,
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ],
       ),

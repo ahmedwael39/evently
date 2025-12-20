@@ -47,7 +47,7 @@ class AppTheme {
         color: grey,
       ),
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: grey),
+        borderSide: BorderSide(color: lightmodeprimary),
         borderRadius: BorderRadius.circular(16),
       ),
       errorBorder: OutlineInputBorder(
@@ -55,7 +55,7 @@ class AppTheme {
         borderRadius: BorderRadius.circular(16),
       ),
       focusedBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: grey),
+        borderSide: BorderSide(color: lightmodeprimary),
         borderRadius: BorderRadius.circular(16),
       ),
       focusedErrorBorder: OutlineInputBorder(

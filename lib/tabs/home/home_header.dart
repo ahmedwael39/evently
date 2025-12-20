@@ -6,9 +6,8 @@ import 'package:gap/gap.dart';
 
 import '../../models/category_model.dart';
 
-
 class HomeHeader extends StatefulWidget {
-   const HomeHeader({super.key});
+  const HomeHeader({super.key});
 
   @override
   State<HomeHeader> createState() => _HomeHeaderState();
@@ -39,7 +38,7 @@ class _HomeHeaderState extends State<HomeHeader> {
               style: TextStyle(color: AppTheme.white, fontSize: 16),
             ),
             Text(
-              'User Name',
+              'Ahmed Wael',
               style: TextStyle(
                 color: AppTheme.white,
                 fontSize: 24,
@@ -54,7 +53,7 @@ class _HomeHeaderState extends State<HomeHeader> {
                 dividerColor: Colors.transparent,
                 indicatorColor: Colors.transparent,
                 tabAlignment: TabAlignment.start,
-                padding: EdgeInsets.only(right: 10),
+                labelPadding: EdgeInsets.only(right: 10),
                 physics: BouncingScrollPhysics(),
                 onTap: (index) {
                   if (currentindex == index) return;
@@ -65,30 +64,24 @@ class _HomeHeaderState extends State<HomeHeader> {
                   TabItem(
                     labal: 'All',
                     icon: Icons.all_inbox,
-                    isselected: currentindex==0,
-                    selectedforground: AppTheme.white,
-                    selectedbackground: AppTheme.lightmodeprimary,
-                    unselectedforground: AppTheme.lightmodeprimary,
+                    isselected: currentindex == 0,
+                    selectedforground: AppTheme.lightmodeprimary,
+                    selectedbackground: AppTheme.white,
+                    unselectedforground: AppTheme.white,
                   ),
                   ...CategoryModel.categories.map(
                     (category) => TabItem(
                       labal: category.name,
                       icon: category.icon,
-                      isselected: currentindex==  CategoryModel.categories.indexOf(category)+1,
-                      selectedforground: AppTheme.white,
-                      selectedbackground: AppTheme.lightmodeprimary,
-                      unselectedforground: AppTheme.lightmodeprimary,
+                      isselected:
+                          currentindex ==
+                          CategoryModel.categories.indexOf(category) + 1,
+                      selectedforground: AppTheme.lightmodeprimary,
+                      selectedbackground: AppTheme.white,
+                      unselectedforground: AppTheme.white,
                     ),
                   ),
                 ],
-                // TabItem(
-                //   labal: 'All',
-                //   icon: Icons.sports,
-                //   isselected: true,
-                //   selectedforground: AppTheme.white,
-                //   selectedbackground: AppTheme.lightmodeprimary,
-                //   unselectedforground: AppTheme.lightmodeprimary,
-                // ),
               ),
             ),
           ],
