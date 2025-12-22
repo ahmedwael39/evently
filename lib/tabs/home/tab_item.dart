@@ -29,7 +29,7 @@ class TabItem extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(25),
         color: isselected ? selectedbackground : selectedforground,
-        border: isselected ? null:  Border.all(color: AppTheme.white),
+        border: isselected ? null : Border.all(color: unselectedforground),
       ),
       child: Row(
         children: [

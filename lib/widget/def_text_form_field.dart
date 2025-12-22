@@ -8,6 +8,7 @@ class DefTextFormField extends StatelessWidget {
   void Function(String)? onChanged;
   TextEditingController? controller;
   String? prefiexiconname;
+  String? Function(String?)?validator;
   IconButton? suffixIcon;
   bool? obscureText;
 
@@ -19,6 +20,7 @@ class DefTextFormField extends StatelessWidget {
     this.prefiexiconname,
     this.suffixIcon,
     this.obscureText,
+    this.validator,
 
   });
 
@@ -28,9 +30,11 @@ class DefTextFormField extends StatelessWidget {
       controller: controller,
       onChanged: onChanged,
       obscureText: obscureText??false,
+      validator: validator,
       decoration: InputDecoration(
         hintText: hinttext,
         suffixIcon: suffixIcon,
+
         prefixIcon: prefiexiconname == null
             ? null
             : SvgPicture.asset(

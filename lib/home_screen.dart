@@ -1,4 +1,5 @@
 // import 'package:evently/app_theme.dart';
+import 'package:evently/add_event.dart';
 import 'package:evently/app_theme.dart';
 import 'package:evently/nav_icons.dart';
 import 'package:evently/tabs/home/home.dart';
@@ -18,7 +19,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int currentindex = 0;
 
-  List<Widget> tabs = [Home(),Map(),Love(),Profile()];
+  List<Widget> tabs = [Home(), Map(), Love(), Profile()];
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +65,9 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
 
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          Navigator.of(context).push(MaterialPageRoute(builder: (context) => AddEvent(),));
+        },
         child: Icon(Icons.add, size: 36),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
