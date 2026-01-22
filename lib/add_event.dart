@@ -1,11 +1,14 @@
 import 'package:evently/app_theme.dart';
+import 'package:evently/firebase_service.dart';
 import 'package:evently/models/category_model.dart';
+import 'package:evently/models/event_model.dart';
 import 'package:evently/tabs/home/tab_item.dart';
 import 'package:evently/widget/def_bottom.dart';
 import 'package:evently/widget/def_text_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:intl/intl.dart';
 
 // ignore: must_be_immutable
 class AddEvent extends StatefulWidget {
@@ -16,10 +19,14 @@ class AddEvent extends StatefulWidget {
 }
 
 class _AddEventState extends State<AddEvent> {
+  CategoryModel selectedcategory = CategoryModel.categories.first;
   TextEditingController titlecontroller = TextEditingController();
   TextEditingController descontroller = TextEditingController();
   GlobalKey<FormState> formkey = GlobalKey<FormState>();
   int currentindex = 0;
+  DateTime? selecteddate;
+  TimeOfDay? selectedtime;
+  DateFormat dateFormat = DateFormat('d/M/yyyy');
 
   @override
   Widget build(BuildContext context) {
@@ -50,9 +57,9 @@ class _AddEventState extends State<AddEvent> {
           ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(16),
             child: Image.asset(
-              'assets/images/Meeting.png',
+              'assets/images/${selectedcategory.imagename}.png',
               height: sizescreen.height * 0.23,
-              width: double.infinity,
+
               fit: BoxFit.fill,
             ),
           ),
@@ -64,6 +71,7 @@ class _AddEventState extends State<AddEvent> {
               isScrollable: true,
               tabAlignment: TabAlignment.start,
               dividerColor: Colors.transparent,
+              labelPadding: EdgeInsets.only(left: 10),
               indicatorColor: Colors.transparent,
               tabs: CategoryModel.categories
                   .map(
@@ -80,8 +88,9 @@ class _AddEventState extends State<AddEvent> {
                   )
                   .toList(),
               onTap: (index) {
-                if (currentindex == 0) return;
+                if (index == currentindex) return;
                 currentindex = index;
+                selectedcategory = CategoryModel.categories[currentindex];
                 setState(() {});
               },
             ),
@@ -98,23 +107,27 @@ class _AddEventState extends State<AddEvent> {
                     'Title',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                   ),
+                  Gap(8),
                   DefTextFormField(
                     controller: titlecontroller,
                     hinttext: 'Event Title',
                     prefiexiconname: 'svg text',
-                     validator: (value) {
+                    validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Title can not be Empty';
                       }
                       return null;
                     },
                   ),
+                  Gap(16),
                   Text(
                     'Description',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                   ),
+                  Gap(8),
                   DefTextFormField(
                     controller: descontroller,
+                    maxLines: 4,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Description can not be Empty';
@@ -123,7 +136,7 @@ class _AddEventState extends State<AddEvent> {
                     },
                     hinttext: 'Event Description',
                   ),
-                  Gap(16),
+                  // Gap(10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -133,7 +146,6 @@ class _AddEventState extends State<AddEvent> {
                         color: AppTheme.black,
                       ),
                       Gap(10),
-
                       Text(
                         'Event Date',
                         style: TextStyle(
@@ -144,7 +156,7 @@ class _AddEventState extends State<AddEvent> {
                       Spacer(),
                       TextButton(
                         onPressed: () async {
-                          await showDatePicker(
+                          DateTime? date = await showDatePicker(
                             context: context,
                             firstDate: DateTime.now(),
                             lastDate: DateTime.now().add(
@@ -152,9 +164,15 @@ class _AddEventState extends State<AddEvent> {
                             ),
                             initialEntryMode: DatePickerEntryMode.calendarOnly,
                           );
+                          if (date != null) {
+                            selecteddate = date;
+                            setState(() {});
+                          }
                         },
                         child: Text(
-                          'Choose Date',
+                          selecteddate == null
+                              ? 'Choose Date'
+                              : dateFormat.format(selecteddate!),
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
@@ -164,7 +182,7 @@ class _AddEventState extends State<AddEvent> {
                       ),
                     ],
                   ),
-                  Gap(16),
+                  // Gap(16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -184,13 +202,20 @@ class _AddEventState extends State<AddEvent> {
                       Spacer(),
                       TextButton(
                         onPressed: () async {
-                          await showTimePicker(
+                          TimeOfDay? time = await showTimePicker(
                             context: context,
                             initialTime: TimeOfDay.now(),
                           );
+                          // ignore: unnecessary_null_comparison
+                          if (time != null) {
+                            selectedtime = time;
+                            setState(() {});
+                          }
                         },
                         child: Text(
-                          'Choose Time',
+                          selectedtime == null
+                              ? 'Choose Time'
+                              : selectedtime!.format(context),
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
@@ -200,8 +225,56 @@ class _AddEventState extends State<AddEvent> {
                       ),
                     ],
                   ),
-                  Gap(16),
-                  DefBottom(onPressed: () {}, labol: 'Add Event'),
+                  Text(
+                    'Location',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                  ),
+                  Gap(5),
+                  Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: AppTheme.lightmodeprimary),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Row(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AppTheme.lightmodeprimary,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Image.asset(
+                              "assets/images/location.png",
+                              width: 46,
+                              height: 46,
+                            ),
+                          ),
+                        ),
+                        Gap(5),
+                        Text(
+                          'Choose Event Location',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                            color: AppTheme.lightmodeprimary,
+                          ),
+                        ),
+                        Spacer(),
+                        Icon(
+                          Icons.arrow_forward_ios,
+                          color: AppTheme.lightmodeprimary,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Gap(10),
+                  DefBottom(
+                    onPressed: () {
+                      createvent();
+                    },
+                    labol: 'Add Event',
+                  ),
                 ],
               ),
             ),
@@ -212,6 +285,26 @@ class _AddEventState extends State<AddEvent> {
   }
 
   void createvent() {
-    if (formkey.currentState!.validate()) {}
+    if (formkey.currentState!.validate() &&
+        selecteddate != null &&
+        selectedtime != null) {
+      DateTime dateTime = DateTime(
+        selecteddate!.year,
+        selecteddate!.month,
+        selecteddate!.day,
+        selectedtime!.hour,
+        selectedtime!.minute,
+      );
+      EventModel event = EventModel(
+        categry: selectedcategory,
+        title: titlecontroller.text,
+        description: descontroller.text,
+        dateTime: dateTime,
+      );
+      FirebaseService.createEvent(event).then((_) {
+        // ignore: use_build_context_synchronously
+        Navigator.of(context).pop();
+      });
+    }
   }
 }

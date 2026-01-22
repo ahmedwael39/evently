@@ -1,5 +1,6 @@
 import 'package:evently/app_theme.dart';
 import 'package:evently/tabs/profile/profile_header.dart';
+import 'package:evently/widget/def_text_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -97,6 +98,8 @@ class _ProfileState extends State<Profile> {
             ],
           ),
         ),
+        Spacer(),
+        DefTextFormField(hinttext: 'Log out',prefiexiconname: 'Icon Loguot',)
       ],
     );
   }

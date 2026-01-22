@@ -37,6 +37,7 @@ class _HomeHeaderState extends State<HomeHeader> {
               'Welcome Back ✨',
               style: TextStyle(color: AppTheme.white, fontSize: 16),
             ),
+            Gap(20),
             Text(
               'Ahmed Wael',
               style: TextStyle(
@@ -45,7 +46,7 @@ class _HomeHeaderState extends State<HomeHeader> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            Gap(50),
+            Gap(30),
             DefaultTabController(
               length: CategoryModel.categories.length + 1,
               child: TabBar(

@@ -8,20 +8,21 @@ class DefTextFormField extends StatelessWidget {
   void Function(String)? onChanged;
   TextEditingController? controller;
   String? prefiexiconname;
-  String? Function(String?)?validator;
+  String? Function(String?)? validator;
   IconButton? suffixIcon;
   bool? obscureText;
+  int? maxLines;
 
   DefTextFormField({
     super.key,
     required this.hinttext,
     this.onChanged,
+    this.maxLines,
     this.controller,
     this.prefiexiconname,
     this.suffixIcon,
     this.obscureText,
     this.validator,
-
   });
 
   @override
@@ -29,7 +30,8 @@ class DefTextFormField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       onChanged: onChanged,
-      obscureText: obscureText??false,
+      maxLines: maxLines,
+      obscureText: obscureText ?? false,
       validator: validator,
       decoration: InputDecoration(
         hintText: hinttext,
