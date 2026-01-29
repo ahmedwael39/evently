@@ -1,9 +1,15 @@
+// ignore_for_file: use_key_in_widget_constructors
+
 import 'package:evently/app_theme.dart';
+import 'package:evently/models/event_model.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:intl/intl.dart';
 
+// ignore: must_be_immutable
 class EventItem extends StatelessWidget {
-  const EventItem({super.key});
+  EventModel event;
+  EventItem(this.event);
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +19,7 @@ class EventItem extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadiusGeometry.circular(16),
           child: Image.asset(
-            'assets/images/Meeting.png',
+            'assets/images/${event.categry.imagename}.png',
             height: sizescreen.height * 0.23,
             width: double.infinity,
             fit: BoxFit.fill,
@@ -28,8 +34,8 @@ class EventItem extends StatelessWidget {
           ),
           child: Column(
             children: [
-              const Text(
-                '21',
+               Text(
+                '${event.dateTime.day}',
                 style: TextStyle(
                   color: AppTheme.lightmodeprimary,
                   fontSize: 20,
@@ -37,7 +43,7 @@ class EventItem extends StatelessWidget {
                 ),
               ),
               Text(
-                'Nov',
+                DateFormat('MMM').format(event.dateTime),
                 style: TextStyle(
                   color: AppTheme.lightmodeprimary,
                   fontSize: 14,
@@ -62,7 +68,7 @@ class EventItem extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Meeting for Updating The Development Method MeetingTextOverflow for Updating The Development Method ',
+                    event.description,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(

@@ -6,8 +6,10 @@ import 'package:gap/gap.dart';
 
 import '../../models/category_model.dart';
 
+// ignore: must_be_immutable
 class HomeHeader extends StatefulWidget {
-  const HomeHeader({super.key});
+  void Function(CategoryModel?) filterevent;
+  HomeHeader({super.key, required this.filterevent});
 
   @override
   State<HomeHeader> createState() => _HomeHeaderState();
@@ -59,6 +61,10 @@ class _HomeHeaderState extends State<HomeHeader> {
                 onTap: (index) {
                   if (currentindex == index) return;
                   currentindex = index;
+                  CategoryModel? selectedcategory = currentindex == 0
+                      ? null
+                      : CategoryModel.categories[currentindex - 1];
+                  widget.filterevent(selectedcategory);
                   setState(() {});
                 },
                 tabs: [

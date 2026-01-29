@@ -15,4 +15,10 @@ class FirebaseService {
     event.id = doc.id;
     return doc.set(event);
   }
+
+  static Future<List<EventModel>>getEvent() async {
+    CollectionReference<EventModel> getEvent = getevent();
+    QuerySnapshot<EventModel> query = await getEvent.orderBy('timestamp').get();
+   return query.docs.map((docsnapshot) => docsnapshot.data()).toList();
+  }
 }
