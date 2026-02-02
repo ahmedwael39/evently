@@ -1,9 +1,6 @@
 import 'package:evently/app_theme.dart';
-import 'package:evently/home_screen.dart';
+import 'package:evently/auth/login_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
-// import 'package:evently/auth/login_screen.dart';
-// import 'package:evently/tabs/home/home.dart';
-// import 'package:evently/home_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() async {
@@ -20,7 +17,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       themeMode: ThemeMode.light,
-      home: HomeScreen(),
+      home: LoginScreen(),
       theme: AppTheme.lightmode,
       darkTheme: AppTheme.darkmode,
     );

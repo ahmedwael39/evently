@@ -30,7 +30,7 @@ class DefTextFormField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       onChanged: onChanged,
-      maxLines: maxLines,
+      maxLines: maxLines ?? 1,
       obscureText: obscureText ?? false,
       validator: validator,
       decoration: InputDecoration(
@@ -46,6 +46,8 @@ class DefTextFormField extends StatelessWidget {
                 fit: BoxFit.scaleDown,
               ),
       ),
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
     );
   }
 }
