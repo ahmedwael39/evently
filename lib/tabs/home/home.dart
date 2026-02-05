@@ -24,7 +24,9 @@ class _HomeState extends State<Home> {
 
   @override
   Widget build(BuildContext context) {
+
     return Column(
+
       children: [
         HomeHeader(filterevent: filterevent),
         Gap(16),

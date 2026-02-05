@@ -3,12 +3,14 @@ import 'package:evently/models/category_model.dart';
 
 class EventModel {
   String id;
+  String userid;
   CategoryModel categry;
   String title;
   String description;
   DateTime dateTime;
   EventModel({
      this.id='',
+    required this.userid,
     required this.categry,
     required this.title,
     required this.description,
@@ -17,6 +19,7 @@ class EventModel {
   // toJson
   Map<String, dynamic> toJson() => {
     'id': id,
+    'userid': userid,
     'categryId': categry.id,
     'title': title,
     'description': description,
@@ -27,6 +30,7 @@ class EventModel {
   EventModel.fromJson(Map<String, dynamic> json)
     : this(
         id: json['id'],
+        userid: json['userid'],
         categry: CategoryModel.categories.firstWhere(
           (catagory) => catagory.id == json['categryId'],
         ),

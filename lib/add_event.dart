@@ -3,8 +3,10 @@ import 'package:evently/firebase_service.dart';
 import 'package:evently/models/category_model.dart';
 import 'package:evently/models/event_model.dart';
 import 'package:evently/tabs/home/tab_item.dart';
+import 'package:evently/ui_toat.dart';
 import 'package:evently/widget/def_bottom.dart';
 import 'package:evently/widget/def_text_form_field.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
@@ -236,7 +238,10 @@ class _AddEventState extends State<AddEvent> {
                       ),
                       Text(
                         'Location',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                       Gap(5),
                       Container(
@@ -324,15 +329,17 @@ class _AddEventState extends State<AddEvent> {
       categry: selectedcategory,
       title: titlecontroller.text,
       description: descontroller.text,
-      dateTime: dateTime,
+      dateTime: dateTime, userid: FirebaseAuth.instance.currentUser!.uid,
     );
 
     FirebaseService.createEvent(event)
         .then((_) {
-          Navigator.of(context).pop();
+         Navigator.of(context).pop(true);
+
+          UiToat.showsuccess('Create Done');
         })
         .catchError((e) {
-          print(e);
+          UiToat.showerorr();
         });
   }
 }
