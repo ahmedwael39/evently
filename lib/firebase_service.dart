@@ -62,7 +62,7 @@ class FirebaseService {
   }
 
   static Future<void> signout() => FirebaseAuth.instance.signOut();
-  static Future<void> favitems(String? eventid) async {
+  static Future<void> addfavitems(String? eventid) async {
     CollectionReference<UserModel> getusers = getuser();
     DocumentReference<UserModel> collectionReference = getusers.doc(
       FirebaseAuth.instance.currentUser!.uid,
@@ -71,4 +71,14 @@ class FirebaseService {
       'favitem': FieldValue.arrayUnion([eventid]),
     });
   }
-}
+  static Future<void> removefavitems(String? eventid) async {
+    CollectionReference<UserModel> getusers = getuser();
+    DocumentReference<UserModel> collectionReference = getusers.doc(
+      FirebaseAuth.instance.currentUser!.uid,
+    );
+    return collectionReference.update({
+      'favitem': FieldValue.arrayRemove([eventid]),
+    });
+  }
+  }
+
