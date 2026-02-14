@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 class EventsProvider with ChangeNotifier {
   List<EventModel> allevents = [];
   List<EventModel> displayevents = [];
+  List<EventModel> favevents = [];
   Future<void> getdata() async {
     allevents = await FirebaseService.getEvent();
     displayevents = allevents;
@@ -20,6 +21,12 @@ class EventsProvider with ChangeNotifier {
           .where((event) => event.categry == category)
           .toList();
     }
-     notifyListeners();
+    notifyListeners();
+  }
+
+  void filterfavevent(List<String> favitem) {
+    favevents = allevents.where((event) =>
+    favitem.contains(event.id)).toList();
+    notifyListeners();
   }
 }
