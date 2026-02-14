@@ -1,6 +1,3 @@
-import 'package:evently/firebase_service.dart';
-import 'package:evently/models/category_model.dart';
-import 'package:evently/models/event_model.dart';
 import 'package:evently/provider/events_provider.dart';
 import 'package:evently/tabs/home/home_header.dart';
 import 'package:evently/widget/event_item.dart';
@@ -16,7 +13,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  
+
 
   @override
   Widget build(BuildContext context) {
