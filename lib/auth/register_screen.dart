@@ -2,9 +2,11 @@ import 'package:evently/app_theme.dart';
 import 'package:evently/auth/login_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:evently/widget/def_Bottom.dart';
 import 'package:evently/widget/def_text_form_field.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -137,8 +139,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       TextButton(
                         style: ButtonStyle(
-                          padding: MaterialStateProperty.all(EdgeInsets.zero),
-                          minimumSize: MaterialStateProperty.all(Size.zero),
+                          padding: WidgetStateProperty.all(EdgeInsets.zero),
+                          minimumSize: WidgetStateProperty.all(Size.zero),
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
                         onPressed: () {
@@ -167,12 +169,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
       email: emailcontroller.text.trim(),
       password: passwordcontroller.text.trim(),
       name: namecontroller.text.trim(),
-    ).then((_) {
+    ).then((user) {
+      Provider.of<UserProvider>(
+            listen: false,
+            // ignore: use_build_context_synchronously
+            context).updateuser(user);
       Navigator.pushReplacement(
+        // ignore: use_build_context_synchronously
         context,
         MaterialPageRoute(builder: (_) => const HomeScreen()),
       );
     }).catchError((error) {
+      // ignore: use_build_context_synchronously
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(error.toString())),
       );

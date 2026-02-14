@@ -3,10 +3,12 @@ import 'package:evently/auth/forget_password.dart';
 import 'package:evently/auth/register_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:evently/widget/def_Bottom.dart';
 import 'package:evently/widget/def_text_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable
 class LoginScreen extends StatefulWidget {
@@ -62,8 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       if (value == null || value.isEmpty) {
                         return 'Email is required';
                       }
-                      if (!RegExp(r'^[^@]+@[^@]+\.[^@]+')
-                          .hasMatch(value)) {
+                      if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
                         return 'Enter a valid email';
                       }
                       return null;
@@ -89,9 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                     suffixIcon: IconButton(
                       icon: Icon(
-                        isPassword
-                            ? Icons.visibility_off
-                            : Icons.visibility,
+                        isPassword ? Icons.visibility_off : Icons.visibility,
                       ),
                       onPressed: () {
                         setState(() {
@@ -142,12 +141,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       TextButton(
                         style: ButtonStyle(
-                          padding:
-                              WidgetStateProperty.all(EdgeInsets.zero),
-                          minimumSize:
-                              WidgetStateProperty.all(Size.zero),
-                          tapTargetSize:
-                              MaterialTapTargetSize.shrinkWrap,
+                          padding: WidgetStateProperty.all(EdgeInsets.zero),
+                          minimumSize: WidgetStateProperty.all(Size.zero),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
                         onPressed: () {
                           Navigator.pushReplacement(
@@ -179,18 +175,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: double.infinity,
                     height: 58,
                     decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AppTheme.lightmodeprimary,
-                      ),
+                      border: Border.all(color: AppTheme.lightmodeprimary),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        SvgPicture.asset(
-                          'assets/icons/google.svg',
-                          height: 24,
-                        ),
+                        SvgPicture.asset('assets/icons/google.svg', height: 24),
                         const SizedBox(width: 10),
                         const Text(
                           'Login With Google',
@@ -213,19 +204,26 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void login() {
     FirebaseService.login(
-      email: emailcontroller.text.trim(),
-      password: passwordcontroller.text.trim(),
-    ).then((user) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (_) => const HomeScreen(),
-        ),
-      );
-    }).catchError((error) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.toString())),
-      );
-    });
+          email: emailcontroller.text.trim(),
+          password: passwordcontroller.text.trim(),
+        )
+        .then((user) {
+          Provider.of<UserProvider>(
+            listen: false,
+            // ignore: use_build_context_synchronously
+            context).updateuser(user);
+          Navigator.pushReplacement(
+            // ignore: use_build_context_synchronously
+            context,
+            MaterialPageRoute(builder: (_) => const HomeScreen()),
+          );
+        })
+        .catchError((error) {
+          // ignore: use_build_context_synchronously
+          ScaffoldMessenger.of(
+            // ignore: use_build_context_synchronously
+            context,
+          ).showSnackBar(SnackBar(content: Text(error.toString())));
+        });
   }
 }

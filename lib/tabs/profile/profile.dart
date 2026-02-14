@@ -1,10 +1,12 @@
 import 'package:evently/app_theme.dart';
 import 'package:evently/auth/login_screen.dart';
 import 'package:evently/firebase_service.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:evently/tabs/profile/profile_header.dart';
 import 'package:evently/widget/def_bottom.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:provider/provider.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -107,11 +109,18 @@ class _ProfileState extends State<Profile> {
             onPressed: () {
               FirebaseService.signout().then((user) {
                 Navigator.pushReplacement(
+                  // ignore: use_build_context_synchronously
                   context,
                   MaterialPageRoute<void>(
                     builder: (context) => const LoginScreen(),
                   ),
-                );
+                ).then((_) {
+                  Provider.of<UserProvider>(
+                    listen: false,
+                  // ignore: use_build_context_synchronously
+                    context,
+                  ).updateuser(null);
+                });
               });
             },
             labol: 'Log Out',

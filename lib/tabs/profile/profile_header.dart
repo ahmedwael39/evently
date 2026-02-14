@@ -1,6 +1,8 @@
 import 'package:evently/app_theme.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:provider/provider.dart';
 
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({super.key});
@@ -22,7 +24,7 @@ class ProfileHeader extends StatelessWidget {
             Column(
               children: [
                 Text(
-                  'Ahmed Wael',
+                  Provider.of<UserProvider>(context).currentuser!.name,
                   style: TextStyle(
                     color: AppTheme.white,
                     fontSize: 24,
@@ -31,7 +33,7 @@ class ProfileHeader extends StatelessWidget {
                 ),
                 Gap(10),
                 Text(
-                  'awaell7755@gmail.com',
+                   Provider.of<UserProvider>(context).currentuser!.email,
                   style: TextStyle(
                     color: AppTheme.white,
                     fontSize: 16,

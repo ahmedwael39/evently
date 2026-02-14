@@ -1,8 +1,10 @@
 import 'package:evently/app_theme.dart';
+import 'package:evently/provider/user_provider.dart';
 
 import 'package:evently/tabs/home/tab_item.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:provider/provider.dart';
 
 import '../../models/category_model.dart';
 
@@ -41,7 +43,7 @@ class _HomeHeaderState extends State<HomeHeader> {
             ),
             Gap(20),
             Text(
-              'Ahmed Wael',
+              Provider.of<UserProvider>(context).currentuser!.name,
               style: TextStyle(
                 color: AppTheme.white,
                 fontSize: 24,

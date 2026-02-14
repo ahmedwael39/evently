@@ -334,6 +334,7 @@ class _AddEventState extends State<AddEvent> {
 
     FirebaseService.createEvent(event)
         .then((_) {
+         // ignore: use_build_context_synchronously
          Navigator.of(context).pop(true);
 
           UiToat.showsuccess('Create Done');
