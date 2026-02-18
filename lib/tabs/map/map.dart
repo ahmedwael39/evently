@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class Map extends StatelessWidget {
-  const Map({super.key});
+class MapTab extends StatelessWidget {
+  const MapTab({super.key});
 
   @override
   Widget build(BuildContext context) {

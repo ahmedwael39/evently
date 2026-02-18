@@ -1,17 +1,20 @@
 import 'package:evently/app_theme.dart';
-import 'package:evently/auth/forget_password.dart';
 import 'package:evently/auth/register_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
+import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/provider/user_provider.dart';
-import 'package:evently/widget/def_Bottom.dart';
-import 'package:evently/widget/def_text_form_field.dart';
+import 'package:evently/ui_utils.dart';
+import 'package:evently/widget/default_elevated_button.dart';
+import 'package:evently/widget/default_text_form_field.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable
 class LoginScreen extends StatefulWidget {
+  static const String routeName = '/login';
   const LoginScreen({super.key});
 
   @override
@@ -29,15 +32,10 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.white,
       appBar: AppBar(
-        backgroundColor: AppTheme.white,
         elevation: 0,
         centerTitle: true,
-        title: Text(
-          'Login',
-          style: TextStyle(color: AppTheme.lightmodeprimary),
-        ),
+        title: Text('Login', style: TextStyle(color: AppTheme.primary)),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -55,76 +53,34 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 25),
 
-                  /// Email
-                  DefTextFormField(
+                  DefaultTextFormField(
+                    hintText: 'Email',
                     controller: emailcontroller,
-                    prefiexiconname: 'email',
-                    hinttext: 'Email',
+                    prefixIconImageName: 'email',
                     validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Email is required';
-                      }
-                      if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
-                        return 'Enter a valid email';
+                      if (value == null || value.length < 5) {
+                        return 'Invalid email';
                       }
                       return null;
                     },
                   ),
-
-                  const SizedBox(height: 16),
-
-                  /// Password
-                  DefTextFormField(
+                  SizedBox(height: 16),
+                  DefaultTextFormField(
+                    hintText: 'Password',
                     controller: passwordcontroller,
-                    prefiexiconname: 'password',
-                    hinttext: 'Password',
-                    obscureText: isPassword,
+                    prefixIconImageName: 'password',
                     validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Password is required';
-                      }
-                      if (value.length < 6) {
-                        return 'Password must be at least 6 characters';
+                      if (value == null || value.length < 8) {
+                        return 'Password must be at least 8 characters';
                       }
                       return null;
                     },
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        isPassword ? Icons.visibility_off : Icons.visibility,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          isPassword = !isPassword;
-                        });
-                      },
-                    ),
+                    isPassword: true,
                   ),
-
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: TextButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const ForgetPassword(),
-                          ),
-                        );
-                      },
-                      child: const Text('Forget Password?'),
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  /// Login Button
-                  DefBottom(
-                    labol: 'Login',
-                    onPressed: () {
-                      if (formKey.currentState!.validate()) {
-                        login();
-                      }
-                    },
+                  SizedBox(height: 24),
+                  DefaultElevatedButton(
+                    label: AppLocalizations.of(context)!.login,
+                    onPressed: login,
                   ),
 
                   const SizedBox(height: 16),
@@ -132,12 +88,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
+                      Text(
                         'Don’t Have Account ? ',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
                       TextButton(
                         style: ButtonStyle(
@@ -162,35 +115,35 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   Text(
                     '----------------------   Or   ---------------------',
-                    style: TextStyle(
-                      color: AppTheme.lightmodeprimary,
-                      fontSize: 18,
-                    ),
+                    style: TextStyle(color: AppTheme.primary, fontSize: 18),
                   ),
 
                   const SizedBox(height: 16),
 
                   /// Google Login
-                  Container(
-                    width: double.infinity,
-                    height: 58,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppTheme.lightmodeprimary),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset('assets/icons/google.svg', height: 24),
-                        const SizedBox(width: 10),
-                        const Text(
-                          'Login With Google',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w500,
+                  InkWell(
+                    onTap: () {},
+                    child: Container(
+                      width: double.infinity,
+                      height: 58,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppTheme.primary),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(
+                            'assets/icons/google.svg',
+                            height: 24,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 10),
+                          Text(
+                            'Login With Google',
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -203,27 +156,27 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void login() {
-    FirebaseService.login(
-          email: emailcontroller.text.trim(),
-          password: passwordcontroller.text.trim(),
-        )
-        .then((user) {
-          Provider.of<UserProvider>(
-            listen: false,
+    if (formKey.currentState!.validate()) {
+      FirebaseService.login(
+            email: emailcontroller.text,
+            password: passwordcontroller.text,
+          )
+          .then((user) {
+            Provider.of<UserProvider>(
+              // ignore: use_build_context_synchronously
+              context,
+              listen: false,
+            ).updateCurrentUser(user);
             // ignore: use_build_context_synchronously
-            context).updateuser(user);
-          Navigator.pushReplacement(
-            // ignore: use_build_context_synchronously
-            context,
-            MaterialPageRoute(builder: (_) => const HomeScreen()),
-          );
-        })
-        .catchError((error) {
-          // ignore: use_build_context_synchronously
-          ScaffoldMessenger.of(
-            // ignore: use_build_context_synchronously
-            context,
-          ).showSnackBar(SnackBar(content: Text(error.toString())));
-        });
+            Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+          })
+          .catchError((error) {
+            String? errorMessage;
+            if (error is FirebaseAuthException) {
+              errorMessage = error.message;
+            }
+            UIUtils.showErrorMessage(errorMessage);
+          });
+    }
   }
 }

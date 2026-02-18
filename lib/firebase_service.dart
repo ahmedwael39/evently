@@ -4,31 +4,38 @@ import 'package:evently/models/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class FirebaseService {
-  static CollectionReference<EventModel> getevent() => FirebaseFirestore
-      .instance
-      .collection('events')
-      .withConverter<EventModel>(
-        fromFirestore: (snapshot, _) => EventModel.fromJson(snapshot.data()!),
-        toFirestore: (model, _) => model.toJson(),
-      );
+  static CollectionReference<EventModel> getEventsCollection() =>
+      FirebaseFirestore.instance
+          .collection('events')
+          .withConverter<EventModel>(
+            fromFirestore: (docSnapshot, _) =>
+                EventModel.fromJson(docSnapshot.data()!),
+            toFirestore: (event, _) => event.toJson(),
+          );
+
+  static CollectionReference<UserModel> getUsersCollection() =>
+      FirebaseFirestore.instance
+          .collection('users')
+          .withConverter<UserModel>(
+            fromFirestore: (docSnapshot, _) =>
+                UserModel.fromJson(docSnapshot.data()!),
+            toFirestore: (user, _) => user.toJson(),
+          );
+
   static Future<void> createEvent(EventModel event) {
-    CollectionReference<EventModel> getEvent = getevent();
-    DocumentReference<EventModel> doc = getEvent.doc();
+    CollectionReference<EventModel> eventsCollection = getEventsCollection();
+    DocumentReference<EventModel> doc = eventsCollection.doc();
     event.id = doc.id;
     return doc.set(event);
   }
 
-  static Future<List<EventModel>> getEvent() async {
-    CollectionReference<EventModel> getEvent = getevent();
-    QuerySnapshot<EventModel> query = await getEvent.orderBy('timestamp').get();
-    return query.docs.map((docsnapshot) => docsnapshot.data()).toList();
+  static Future<List<EventModel>> getEvents() async {
+    CollectionReference<EventModel> eventsCollection = getEventsCollection();
+    QuerySnapshot<EventModel> querySnapshot = await eventsCollection
+        .orderBy('timestamp')
+        .get();
+    return querySnapshot.docs.map((docSnapshot) => docSnapshot.data()).toList();
   }
-  static CollectionReference<UserModel> getuser() => FirebaseFirestore.instance
-      .collection('users')
-      .withConverter<UserModel>(
-        fromFirestore: (snapshot, _) => UserModel.fromJson(snapshot.data()!),
-        toFirestore: (model, _) => model.toJson(),
-      );
 
   static Future<UserModel> register({
     required String name,
@@ -37,14 +44,16 @@ class FirebaseService {
   }) async {
     UserCredential credential = await FirebaseAuth.instance
         .createUserWithEmailAndPassword(email: email, password: password);
+
     UserModel user = UserModel(
       id: credential.user!.uid,
       name: name,
       email: email,
-      favitem: [],
+      favouriteEventsIds: [],
     );
-    CollectionReference<UserModel> getusers = getuser();
-    await getusers.doc(user.id).set(user);
+
+    CollectionReference<UserModel> usersCollection = getUsersCollection();
+    await usersCollection.doc(user.id).set(user);
     return user;
   }
 
@@ -54,31 +63,33 @@ class FirebaseService {
   }) async {
     UserCredential credential = await FirebaseAuth.instance
         .signInWithEmailAndPassword(email: email, password: password);
-    CollectionReference<UserModel> getusers = getuser();
-    DocumentSnapshot<UserModel> docsnapshot = await getusers
+
+    CollectionReference<UserModel> usersCollection = getUsersCollection();
+    DocumentSnapshot<UserModel> docSnapshot = await usersCollection
         .doc(credential.user!.uid)
         .get();
-    return docsnapshot.data()!;
+    return docSnapshot.data()!;
   }
 
-  static Future<void> signout() => FirebaseAuth.instance.signOut();
-  static Future<void> addfavitems(String? eventid) async {
-    CollectionReference<UserModel> getusers = getuser();
-    DocumentReference<UserModel> collectionReference = getusers.doc(
+  static Future<void> logout() => FirebaseAuth.instance.signOut();
+
+  static Future<void> addEventToFavorites(String eventId) async {
+    CollectionReference<UserModel> usersCollection = getUsersCollection();
+    DocumentReference<UserModel> userDoc = usersCollection.doc(
       FirebaseAuth.instance.currentUser!.uid,
     );
-    return collectionReference.update({
-      'favitem': FieldValue.arrayUnion([eventid]),
+    return userDoc.update({
+      'favouriteEventsIds': FieldValue.arrayUnion([eventId]),
     });
-  }
-  static Future<void> removefavitems(String? eventid) async {
-    CollectionReference<UserModel> getusers = getuser();
-    DocumentReference<UserModel> collectionReference = getusers.doc(
-      FirebaseAuth.instance.currentUser!.uid,
-    );
-    return collectionReference.update({
-      'favitem': FieldValue.arrayRemove([eventid]),
-    });
-  }
   }
 
+  static Future<void> removeEventFromFavorites(String eventId) async {
+    CollectionReference<UserModel> usersCollection = getUsersCollection();
+    DocumentReference<UserModel> userDoc = usersCollection.doc(
+      FirebaseAuth.instance.currentUser!.uid,
+    );
+    return userDoc.update({
+      'favouriteEventsIds': FieldValue.arrayRemove([eventId]),
+    });
+  }
+}

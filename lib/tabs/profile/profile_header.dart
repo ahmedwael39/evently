@@ -1,7 +1,6 @@
 import 'package:evently/app_theme.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:provider/provider.dart';
 
 class ProfileHeader extends StatelessWidget {
@@ -9,36 +8,39 @@ class ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    UserProvider userProvider = Provider.of<UserProvider>(context);
+    TextTheme textTheme = Theme.of(context).textTheme;
+
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 33, horizontal: 16),
-      width: double.infinity,
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppTheme.lightmodeprimary,
-        borderRadius: BorderRadius.only(bottomLeft: Radius.circular(64)),
+        color: AppTheme.primary,
+        borderRadius: BorderRadiusDirectional.only(
+          bottomStart: Radius.circular(64),
+        ),
       ),
       child: SafeArea(
         child: Row(
           children: [
-            Image.asset('assets/images/logo.png', width: 124, height: 124),
-            Gap(16),
+            ClipOval(
+              child: Image.asset(
+                'assets/images/profile.png',
+                height: MediaQuery.sizeOf(context).height * 0.12,
+                fit: BoxFit.fill,
+              ),
+            ),
+            SizedBox(width: 16),
             Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  Provider.of<UserProvider>(context).currentuser!.name,
-                  style: TextStyle(
-                    color: AppTheme.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  userProvider.currentUser!.name,
+                  style: textTheme.headlineSmall,
                 ),
-                Gap(10),
+                SizedBox(height: 10),
                 Text(
-                   Provider.of<UserProvider>(context).currentuser!.email,
-                  style: TextStyle(
-                    color: AppTheme.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  userProvider.currentUser!.email,
+                  style: textTheme.titleMedium!.copyWith(color: AppTheme.white),
                 ),
               ],
             ),

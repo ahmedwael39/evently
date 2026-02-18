@@ -2,26 +2,27 @@ class UserModel {
   String id;
   String name;
   String email;
-  List<String> favitem;
+  List<String> favouriteEventsIds;
+
   UserModel({
     required this.id,
     required this.name,
     required this.email,
-    required this.favitem,
+    required this.favouriteEventsIds,
   });
+
   UserModel.fromJson(Map<String, dynamic> json)
     : this(
-        name: json['name'],
-        favitem: (json['favitem' ]as List).cast<String>(),
-        email: json['email'],
         id: json['id'],
+        name: json['name'],
+        email: json['email'],
+        favouriteEventsIds: (json['favouriteEventsIds'] as List).cast<String>(),
       );
 
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'favitem': favitem,
-
-    'email': email,
     'id': id,
+    'name': name,
+    'email': email,
+    'favouriteEventsIds': favouriteEventsIds,
   };
 }

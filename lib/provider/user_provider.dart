@@ -1,27 +1,29 @@
+
 import 'package:evently/firebase_service.dart';
 import 'package:evently/models/user_model.dart';
 import 'package:flutter/material.dart';
 
 class UserProvider with ChangeNotifier {
-  UserModel? currentuser;
-  void updateuser(UserModel? user) {
-    currentuser = user;
+  UserModel? currentUser;
+
+  void updateCurrentUser(UserModel? user) {
+    currentUser = user;
     notifyListeners();
   }
 
-  bool cheakfavitem(String eventid) {
-    return currentuser!.favitem.contains(eventid);
+  bool checkIsFavouriteEvent(String eventId) {
+    return currentUser!.favouriteEventsIds.contains(eventId);
   }
 
-  void addeventfav(String eventid) {
-    FirebaseService.addfavitems(eventid);
-    currentuser!.favitem.add(eventid);
+  void addEventToFavorites(String eventId) {
+    FirebaseService.addEventToFavorites(eventId);
+    currentUser!.favouriteEventsIds.add(eventId);
     notifyListeners();
   }
 
-  void removeeventfav(String eventid) {
-    FirebaseService.removefavitems(eventid);
-    currentuser!.favitem.remove(eventid);
+  void removeEventFromFavorites(String eventId) {
+    FirebaseService.removeEventFromFavorites(eventId);
+    currentUser!.favouriteEventsIds.remove(eventId);
     notifyListeners();
   }
 }

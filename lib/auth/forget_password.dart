@@ -1,5 +1,6 @@
 import 'package:evently/app_theme.dart';
-import 'package:evently/widget/def_Bottom.dart';
+import 'package:evently/widget/default_elevated_button.dart';
+
 import 'package:flutter/material.dart';
 
 class ForgetPassword extends StatelessWidget {
@@ -9,12 +10,12 @@ class ForgetPassword extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppTheme.white,
+
         elevation: 0.0,
         centerTitle: true,
         title: Text(
           'Forget Password',
-          style: TextStyle(color: AppTheme.lightmodeprimary),
+          style: TextStyle(color: AppTheme.primary),
         ),
       ),
       body: Padding(
@@ -23,7 +24,7 @@ class ForgetPassword extends StatelessWidget {
           children: [
             Image.asset('assets/images/change-setting.png'),
             SizedBox(height: 16),
-            DefBottom(onPressed: () {}, labol: 'Reset Password'),
+            DefaultElevatedButton(onPressed: () {}, label: 'Reset Password',),
           ],
         ),
       ),

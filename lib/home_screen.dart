@@ -1,15 +1,15 @@
-// import 'package:evently/app_theme.dart';
-import 'package:evently/add_event.dart';
 import 'package:evently/app_theme.dart';
-import 'package:evently/nav_icons.dart';
-import 'package:evently/tabs/home/home.dart';
-import 'package:evently/tabs/love/love.dart';
-import 'package:evently/tabs/profile/profile.dart';
+import 'package:evently/create_event_screen.dart';
+import 'package:evently/nav_bar_icon.dart';
+import 'package:evently/tabs/home/home_tab.dart';
+import 'package:evently/tabs/love/love_tab.dart';
 import 'package:evently/tabs/map/map.dart';
+import 'package:evently/tabs/profile/profile_tab.dart';
 import 'package:flutter/material.dart';
 
-// ignore: must_be_immutable
 class HomeScreen extends StatefulWidget {
+  static const String routeName = '/home';
+
   const HomeScreen({super.key});
 
   @override
@@ -17,57 +17,54 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int currentindex = 0;
-
-  List<Widget> tabs = [Home(), Map(), Love(), Profile()];
+  int currentIndex = 0;
+  List<Widget> tabs = [HomeTab(), MapTab(), LoveTab(), ProfileTab()];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: tabs[currentindex],
+      body: tabs[currentIndex],
       bottomNavigationBar: BottomAppBar(
-        padding: EdgeInsets.zero,
         shape: CircularNotchedRectangle(),
-        color: AppTheme.lightmodeprimary,
+        notchMargin: 5,
         clipBehavior: Clip.antiAlias,
-        notchMargin: 6,
+        padding: EdgeInsets.zero,
+        color: AppTheme.primary,
         child: BottomNavigationBar(
-          elevation: 0.0,
-          currentIndex: currentindex,
+          elevation: 0,
+          currentIndex: currentIndex,
           onTap: (index) {
-            if (currentindex == index) return;
-            currentindex = index;
+            if (currentIndex == index) return;
+            currentIndex = index;
             setState(() {});
           },
           items: [
             BottomNavigationBarItem(
-              icon: NavIcons(image: 'Home.svg'),
-              activeIcon: NavIcons(image: 'Home_active.svg'),
+              icon: NavBarIcon(imageName: 'Home'),
+              activeIcon: NavBarIcon(imageName: 'Home_active'),
               label: 'Home',
             ),
             BottomNavigationBarItem(
-              icon: NavIcons(image: 'Map.svg'),
-              activeIcon: NavIcons(image: 'map_active.svg'),
+              icon: NavBarIcon(imageName: 'Map'),
+              activeIcon: NavBarIcon(imageName: 'map_active'),
               label: 'Map',
             ),
             BottomNavigationBarItem(
-              icon: NavIcons(image: 'Heart.svg'),
-              activeIcon: NavIcons(image: 'Heart_active.svg'),
+              icon: NavBarIcon(imageName: 'Heart'),
+              activeIcon: NavBarIcon(imageName: 'Heart_active'),
               label: 'Love',
             ),
             BottomNavigationBarItem(
-              icon: NavIcons(image: 'User.svg'),
-              activeIcon: NavIcons(image: 'User_active.svg'),
+              icon: NavBarIcon(imageName: 'User'),
+              activeIcon: NavBarIcon(imageName: 'User_active'),
               label: 'Profile',
             ),
           ],
         ),
       ),
-
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.of(context).push(MaterialPageRoute(builder: (context) => AddEvent(),));
-        },
+        onPressed: () =>
+            Navigator.of(context).pushNamed(CreateEventScreen.routeName),
         child: Icon(Icons.add, size: 36),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,

@@ -1,48 +1,49 @@
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 
-// ignore: must_be_immutable
 class TabItem extends StatelessWidget {
-  String labal;
+  String label;
   IconData icon;
-  bool isselected;
-  Color selectedforground;
-  Color unselectedforground;
-  Color selectedbackground;
+  bool isSelected;
+  Color selectedForegroundColor;
+  Color unselectedForegroundColor;
+  Color selectedBackgroundColor;
 
-  TabItem({
-    super.key,
-    required this.labal,
+  TabItem({super.key,
+    required this.label,
     required this.icon,
-    required this.isselected,
-    required this.selectedforground,
-    required this.selectedbackground,
-    required this.unselectedforground,
+    required this.isSelected,
+    required this.selectedForegroundColor,
+    required this.unselectedForegroundColor,
+    required this.selectedBackgroundColor,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(25),
-        color: isselected ? selectedbackground : selectedforground,
-        border: isselected ? null : Border.all(color: unselectedforground),
+        color: isSelected ? selectedBackgroundColor : Colors.transparent,
+        borderRadius: BorderRadius.circular(46),
+        border: isSelected
+            ? null
+            : Border.all(color: unselectedForegroundColor),
       ),
       child: Row(
         children: [
           Icon(
             icon,
             size: 24,
-            color: isselected ? selectedforground : unselectedforground,
+            color: isSelected
+                ? selectedForegroundColor
+                : unselectedForegroundColor,
           ),
-          Gap(8),
+          SizedBox(width: 8),
           Text(
-            labal,
-            style: TextStyle(
-              color: isselected ? selectedforground : unselectedforground,
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
+            label,
+            style: Theme.of(context).textTheme.titleMedium!.copyWith(
+              color: isSelected
+                  ? selectedForegroundColor
+                  : unselectedForegroundColor,
             ),
           ),
         ],

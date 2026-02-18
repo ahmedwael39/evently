@@ -4,29 +4,31 @@ import 'package:evently/models/event_model.dart';
 import 'package:flutter/material.dart';
 
 class EventsProvider with ChangeNotifier {
-  List<EventModel> allevents = [];
-  List<EventModel> displayevents = [];
-  List<EventModel> favevents = [];
-  Future<void> getdata() async {
-    allevents = await FirebaseService.getEvent();
-    displayevents = allevents;
+  List<EventModel> allEvents = [];
+  List<EventModel> displayedEvents = [];
+  List<EventModel> favouriteEvents = [];
+
+  Future<void> getEvents() async {
+    allEvents = await FirebaseService.getEvents();
+    displayedEvents = allEvents;
     notifyListeners();
   }
 
-  void filterevent(CategoryModel? category) {
+  void filterEvents(CategoryModel? category) {
     if (category == null) {
-      displayevents = allevents;
+      displayedEvents = allEvents;
     } else {
-      displayevents = allevents
-          .where((event) => event.categry == category)
+      displayedEvents = allEvents
+          .where((event) => event.category == category)
           .toList();
     }
     notifyListeners();
   }
 
-  void filterfavevent(List<String> favitem) {
-    favevents = allevents.where((event) =>
-    favitem.contains(event.id)).toList();
+  void filterFavouriteEvents(List<String> favouriteIds) {
+    favouriteEvents = allEvents
+        .where((event) => favouriteIds.contains(event.id))
+        .toList();
     notifyListeners();
   }
 }

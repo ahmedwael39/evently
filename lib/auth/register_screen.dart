@@ -2,13 +2,18 @@ import 'package:evently/app_theme.dart';
 import 'package:evently/auth/login_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
+import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/provider/user_provider.dart';
-import 'package:evently/widget/def_Bottom.dart';
-import 'package:evently/widget/def_text_form_field.dart';
+import 'package:evently/ui_utils.dart';
+import 'package:evently/widget/default_elevated_button.dart';
+import 'package:evently/widget/default_text_form_field.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 class RegisterScreen extends StatefulWidget {
+  static const String routeName = '/register';
   const RegisterScreen({super.key});
 
   @override
@@ -27,15 +32,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.white,
+
       appBar: AppBar(
-        backgroundColor: AppTheme.white,
+
         elevation: 0.0,
         centerTitle: true,
-        title: Text(
-          'Register',
-          style: TextStyle(color: AppTheme.lightmodeprimary),
-        ),
+        title: Text('Register', style: TextStyle(color: AppTheme.primary)),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -53,89 +55,55 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   const SizedBox(height: 25),
 
-                  /// Name
-                  DefTextFormField(
-                    controller: namecontroller,
-                    prefiexiconname: 'name',
-                    hinttext: 'Name',
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Name is required';
-                      }
-                      return null;
-                    },
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  /// Email
-                  DefTextFormField(
-                    controller: emailcontroller,
-                    prefiexiconname: 'email',
-                    hinttext: 'Email',
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Email is required';
-                      }
-                      if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
-                        return 'Enter a valid email';
-                      }
-                      return null;
-                    },
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  /// Password
-                  DefTextFormField(
-                    controller: passwordcontroller,
-                    prefiexiconname: 'password',
-                    hinttext: 'Password',
-                    obscureText: isPassword,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Password is required';
-                      }
-                      if (value.length < 6) {
-                        return 'Password must be at least 6 characters';
-                      }
-                      return null;
-                    },
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        isPassword ? Icons.visibility_off : Icons.visibility,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          isPassword = !isPassword;
-                        });
-                      },
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  /// Register Button
-                  DefBottom(
-                    labol: 'Create Account',
-                    onPressed: () {
-                      if (formKey.currentState!.validate()) {
-                        register();
-                      }
-                    },
-                  ),
-
+                  DefaultTextFormField(
+                hintText: 'Name',
+                controller: namecontroller,
+                prefixIconImageName: 'name',
+                validator: (value) {
+                  if (value == null || value.length < 3) {
+                    return 'Invalid name';
+                  }
+                  return null;
+                },
+              ),
+              SizedBox(height: 16),
+              DefaultTextFormField(
+                hintText: 'Email',
+                controller: emailcontroller,
+                prefixIconImageName: 'email',
+                validator: (value) {
+                  if (value == null || value.length < 5) {
+                    return 'Invalid email';
+                  }
+                  return null;
+                },
+              ),
+              SizedBox(height: 16),
+              DefaultTextFormField(
+                hintText: 'Password',
+                controller: passwordcontroller,
+                prefixIconImageName: 'password',
+                validator: (value) {
+                  if (value == null || value.length < 8) {
+                    return 'Password must be at least 8 characters';
+                  }
+                  return null;
+                },
+                isPassword: true,
+              ),
+              SizedBox(height: 24),
+              DefaultElevatedButton(
+                label: AppLocalizations.of(context)!.createAccount,
+                onPressed: register,
+              ),
                   const SizedBox(height: 16),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
+                       Text(
                         'Already have an account? ',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style:Theme.of(context).textTheme.titleMedium
                       ),
                       TextButton(
                         style: ButtonStyle(
@@ -155,6 +123,40 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 10),
+
+                  Text(
+                    '----------------------   Or   ---------------------',
+                    style: TextStyle(color: AppTheme.primary, fontSize: 18),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  /// Google Login
+                  InkWell(
+                    onTap: () {
+
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      height: 58,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppTheme.primary),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset('assets/icons/google.svg', height: 24),
+                          const SizedBox(width: 10),
+                           Text(
+                            'Login With Google',
+                            style:Theme.of(context).textTheme.titleLarge
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -164,26 +166,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  void register() {
-    FirebaseService.register(
-      email: emailcontroller.text.trim(),
-      password: passwordcontroller.text.trim(),
-      name: namecontroller.text.trim(),
-    ).then((user) {
-      Provider.of<UserProvider>(
-            listen: false,
+   void register() {
+    if (formKey.currentState!.validate()) {
+      FirebaseService.register(
+            name: namecontroller.text,
+            email: emailcontroller.text,
+            password: passwordcontroller.text,
+          )
+          .then((user) {
+            Provider.of<UserProvider>(
+              // ignore: use_build_context_synchronously
+              context,
+              listen: false,
+            ).updateCurrentUser(user);
             // ignore: use_build_context_synchronously
-            context).updateuser(user);
-      Navigator.pushReplacement(
-        // ignore: use_build_context_synchronously
-        context,
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
-      );
-    }).catchError((error) {
-      // ignore: use_build_context_synchronously
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.toString())),
-      );
-    });
+            Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+          })
+          .catchError((error) {
+            String? errorMessage;
+            if (error is FirebaseAuthException) {
+              errorMessage = error.message;
+            }
+            UIUtils.showErrorMessage(errorMessage);
+          });
+    }
   }
 }
