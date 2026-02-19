@@ -3,6 +3,7 @@ import 'package:evently/auth/register_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
 import 'package:evently/l10n/app_localizations.dart';
+import 'package:evently/models/user_model.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:evently/ui_utils.dart';
 import 'package:evently/widget/default_elevated_button.dart';
@@ -122,7 +123,24 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   /// Google Login
                   InkWell(
-                    onTap: () {},
+                    onTap: () async {
+                      UserModel? user =
+                          await FirebaseService.signInWithGoogle();
+
+                      if (user != null) {
+                        Provider.of<UserProvider>(
+                          // ignore: use_build_context_synchronously
+                          context,
+                          listen: false,
+                        ).updateCurrentUser(user);
+
+                        Navigator.pushReplacementNamed(
+                          // ignore: use_build_context_synchronously
+                          context,
+                          HomeScreen.routeName,
+                        );
+                      }
+                    },
                     child: Container(
                       width: double.infinity,
                       height: 58,

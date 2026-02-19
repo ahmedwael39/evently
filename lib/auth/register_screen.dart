@@ -3,6 +3,7 @@ import 'package:evently/auth/login_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
 import 'package:evently/l10n/app_localizations.dart';
+import 'package:evently/models/user_model.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:evently/ui_utils.dart';
 import 'package:evently/widget/default_elevated_button.dart';
@@ -21,6 +22,7 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   TextEditingController emailcontroller = TextEditingController();
@@ -32,9 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       appBar: AppBar(
-
         elevation: 0.0,
         centerTitle: true,
         title: Text('Register', style: TextStyle(color: AppTheme.primary)),
@@ -56,54 +56,54 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: 25),
 
                   DefaultTextFormField(
-                hintText: 'Name',
-                controller: namecontroller,
-                prefixIconImageName: 'name',
-                validator: (value) {
-                  if (value == null || value.length < 3) {
-                    return 'Invalid name';
-                  }
-                  return null;
-                },
-              ),
-              SizedBox(height: 16),
-              DefaultTextFormField(
-                hintText: 'Email',
-                controller: emailcontroller,
-                prefixIconImageName: 'email',
-                validator: (value) {
-                  if (value == null || value.length < 5) {
-                    return 'Invalid email';
-                  }
-                  return null;
-                },
-              ),
-              SizedBox(height: 16),
-              DefaultTextFormField(
-                hintText: 'Password',
-                controller: passwordcontroller,
-                prefixIconImageName: 'password',
-                validator: (value) {
-                  if (value == null || value.length < 8) {
-                    return 'Password must be at least 8 characters';
-                  }
-                  return null;
-                },
-                isPassword: true,
-              ),
-              SizedBox(height: 24),
-              DefaultElevatedButton(
-                label: AppLocalizations.of(context)!.createAccount,
-                onPressed: register,
-              ),
+                    hintText: 'Name',
+                    controller: namecontroller,
+                    prefixIconImageName: 'name',
+                    validator: (value) {
+                      if (value == null || value.length < 3) {
+                        return 'Invalid name';
+                      }
+                      return null;
+                    },
+                  ),
+                  SizedBox(height: 16),
+                  DefaultTextFormField(
+                    hintText: 'Email',
+                    controller: emailcontroller,
+                    prefixIconImageName: 'email',
+                    validator: (value) {
+                      if (value == null || value.length < 5) {
+                        return 'Invalid email';
+                      }
+                      return null;
+                    },
+                  ),
+                  SizedBox(height: 16),
+                  DefaultTextFormField(
+                    hintText: 'Password',
+                    controller: passwordcontroller,
+                    prefixIconImageName: 'password',
+                    validator: (value) {
+                      if (value == null || value.length < 8) {
+                        return 'Password must be at least 8 characters';
+                      }
+                      return null;
+                    },
+                    isPassword: true,
+                  ),
+                  SizedBox(height: 24),
+                  DefaultElevatedButton(
+                    label: AppLocalizations.of(context)!.createAccount,
+                    onPressed: register,
+                  ),
                   const SizedBox(height: 16),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                       Text(
+                      Text(
                         'Already have an account? ',
-                        style:Theme.of(context).textTheme.titleMedium
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
                       TextButton(
                         style: ButtonStyle(
@@ -135,7 +135,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   /// Google Login
                   InkWell(
                     onTap: () {
-
+                      createwithgoogle();
                     },
                     child: Container(
                       width: double.infinity,
@@ -147,11 +147,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          SvgPicture.asset('assets/icons/google.svg', height: 24),
+                          SvgPicture.asset(
+                            'assets/icons/google.svg',
+                            height: 24,
+                          ),
                           const SizedBox(width: 10),
-                           Text(
+                          Text(
                             'Login With Google',
-                            style:Theme.of(context).textTheme.titleLarge
+                            style: Theme.of(context).textTheme.titleLarge,
                           ),
                         ],
                       ),
@@ -166,7 +169,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-   void register() {
+  void createwithgoogle() async{
+     UserModel? user =
+      await FirebaseService.signInWithGoogle();
+
+  if (user != null) {
+    Provider.of<UserProvider>(
+      // ignore: use_build_context_synchronously
+      context,
+      listen: false,
+    ).updateCurrentUser(user);
+
+    Navigator.pushReplacementNamed(
+        // ignore: use_build_context_synchronously
+        context, HomeScreen.routeName);
+  }
+  }
+
+  void register() {
     if (formKey.currentState!.validate()) {
       FirebaseService.register(
             name: namecontroller.text,

@@ -14,6 +14,8 @@ class ProfileTab extends StatelessWidget {
     Language(code: 'ar', name: 'العربية'),
   ];
 
+  ProfileTab({super.key});
+
   @override
   Widget build(BuildContext context) {
     SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
@@ -102,11 +104,14 @@ class ProfileTab extends StatelessWidget {
                 Spacer(),
                 InkWell(
                   onTap: () {
+                    
                     FirebaseService.logout().then((_) {
                       Navigator.of(
+                        // ignore: use_build_context_synchronously
                         context,
                       ).pushReplacementNamed(LoginScreen.routeName).then((_) {
                         Provider.of<UserProvider>(
+                          // ignore: use_build_context_synchronously
                           context,
                           listen: false,
                         ).updateCurrentUser(null);
