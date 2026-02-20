@@ -31,4 +31,11 @@ class EventsProvider with ChangeNotifier {
         .toList();
     notifyListeners();
   }
+  Future<void> deleteEvent(String eventId) async {
+  await FirebaseService.deleteEvent(eventId);
+  allEvents.removeWhere((event) => event.id == eventId);
+  displayedEvents.removeWhere((event) => event.id == eventId);
+  favouriteEvents.removeWhere((event) => event.id == eventId);
+  notifyListeners();
+}
 }

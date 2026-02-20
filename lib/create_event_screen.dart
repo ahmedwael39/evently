@@ -2,6 +2,7 @@ import 'package:evently/app_theme.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/models/category_model.dart';
 import 'package:evently/models/event_model.dart';
+import 'package:evently/provider/events_provider.dart';
 import 'package:evently/provider/settings_provider.dart';
 import 'package:evently/tabs/home/tab_item.dart';
 import 'package:evently/ui_utils.dart';
@@ -200,7 +201,14 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     SizedBox(height: 24),
                     DefaultElevatedButton(
                       label: 'Add Event',
-                      onPressed: createEvent,
+                      onPressed: () async {
+                        final eventsProvider = Provider.of<EventsProvider>(
+                        context,
+                        listen: false,
+                      );
+                        createEvent();
+                      await eventsProvider.getEvents();
+                      },
                     ),
                   ],
                 ),

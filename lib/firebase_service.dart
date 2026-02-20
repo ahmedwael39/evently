@@ -178,5 +178,7 @@ class FirebaseService {
       return null;
     }
   }
-  
+  static Future<void> deleteEvent(String eventId) async {
+  await getEventsCollection().doc(eventId).delete();
+}
 }

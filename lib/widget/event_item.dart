@@ -115,6 +115,21 @@ class EventItem extends StatelessWidget {
                       color: AppTheme.primary,
                     ),
                   ),
+                  // بعد InkWell بتاع الـ favorite
+                  SizedBox(width: 8),
+                  InkWell(
+                    onTap: () {
+                      Provider.of<EventsProvider>(
+                        context,
+                        listen: false,
+                      ).deleteEvent(event.id);
+                    },
+                    child: Icon(
+                      Icons.delete_outline,
+                      size: 24,
+                      color: Colors.red,
+                    ),
+                  ),
                 ],
               ),
             ),
