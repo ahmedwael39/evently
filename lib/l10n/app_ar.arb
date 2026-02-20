@@ -1,5 +1,6 @@
 {
     "login": "تسجيل دخول",
     "createAccount": "انشاء حساب",
-    "logout": "تسجيل خروج"
+    "logout": "تسجيل خروج",
+    "deleteAccount": "حذف الحساب"
 }

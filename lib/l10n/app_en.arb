@@ -1,5 +1,6 @@
 {
     "login": "Login",
     "createAccount": "Create Account",
-    "logout": "Logout"
+    "logout": "Logout",
+    "deleteAccount": "Delete Account"
 }

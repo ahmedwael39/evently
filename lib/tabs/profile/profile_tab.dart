@@ -104,7 +104,6 @@ class ProfileTab extends StatelessWidget {
                 Spacer(),
                 InkWell(
                   onTap: () {
-                    
                     FirebaseService.logout().then((_) {
                       Navigator.of(
                         // ignore: use_build_context_synchronously
@@ -122,7 +121,7 @@ class ProfileTab extends StatelessWidget {
                     margin: EdgeInsets.only(bottom: 30),
                     padding: EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppTheme.red,
+                      color: AppTheme.primary,
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Row(
@@ -137,6 +136,42 @@ class ProfileTab extends StatelessWidget {
                     ),
                   ),
                 ),
+
+                InkWell(
+                  onTap: () {
+                    FirebaseService.deleteAccount().then((_) {
+                      Navigator.of(
+                        // ignore: use_build_context_synchronously
+                        context,
+                      ).pushReplacementNamed(LoginScreen.routeName).then((_) {
+                        Provider.of<UserProvider>(
+                          // ignore: use_build_context_synchronously
+                          context,
+                          listen: false,
+                        ).deleteAccount();
+                      });
+                    });
+                  },
+                  child: Container(
+                    margin: EdgeInsets.only(bottom: 30),
+                    padding: EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: AppTheme.red,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.delete, size: 24, color: AppTheme.white),
+                        SizedBox(width: 8),
+                        Text(
+                          AppLocalizations.of(context)!.deleteAccount,
+                          style: textTheme.titleLarge,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: 5),
               ],
             ),
           ),

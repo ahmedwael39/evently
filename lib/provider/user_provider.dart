@@ -26,4 +26,9 @@ class UserProvider with ChangeNotifier {
     currentUser!.favouriteEventsIds.remove(eventId);
     notifyListeners();
   }
+  Future<void> deleteAccount() async {
+  await FirebaseService.deleteAccount();
+  currentUser = null;
+  notifyListeners();
+}
 }

@@ -16,4 +16,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logout => 'تسجيل خروج';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
 }

@@ -181,4 +181,21 @@ class FirebaseService {
   static Future<void> deleteEvent(String eventId) async {
   await getEventsCollection().doc(eventId).delete();
 }
+static Future<void> deleteAccount() async {
+  final uid = FirebaseAuth.instance.currentUser!.uid;
+
+  // مسح بيانات اليوزر من Firestore
+  await getUsersCollection().doc(uid).delete();
+
+  // مسح الـ events بتاعته
+  final events = await getEventsCollection()
+      .where('userId', isEqualTo: uid)
+      .get();
+  for (var doc in events.docs) {
+    await doc.reference.delete();
+  }
+
+  // مسح الحساب من Firebase Auth
+  await FirebaseAuth.instance.currentUser!.delete();
+}
 }
