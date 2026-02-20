@@ -1,4 +1,5 @@
 import 'package:evently/app_theme.dart';
+
 import 'package:evently/auth/register_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
@@ -79,11 +80,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                     isPassword: true,
                   ),
-                  SizedBox(height: 24),
+
+                  SizedBox(height: 5),
                   DefaultElevatedButton(
                     label: AppLocalizations.of(context)!.login,
-                    onPressed: () async{
-                       final eventsProvider = Provider.of<EventsProvider>(
+                    onPressed: () async {
+                      final eventsProvider = Provider.of<EventsProvider>(
                         context,
                         listen: false,
                       );
@@ -136,7 +138,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           await FirebaseService.signInWithGoogle();
 
                       if (user != null) {
-                         final eventsProvider = Provider.of<EventsProvider>(
+                        final eventsProvider = Provider.of<EventsProvider>(
                           // ignore: use_build_context_synchronously
                           context,
                           listen: false,
@@ -146,7 +148,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           context,
                           listen: false,
                         ).updateCurrentUser(user);
-                         await eventsProvider.getEvents();
+                        await eventsProvider.getEvents();
 
                         Navigator.pushReplacementNamed(
                           // ignore: use_build_context_synchronously

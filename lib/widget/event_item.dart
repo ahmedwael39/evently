@@ -119,10 +119,7 @@ class EventItem extends StatelessWidget {
                   SizedBox(width: 8),
                   InkWell(
                     onTap: () {
-                      Provider.of<EventsProvider>(
-                        context,
-                        listen: false,
-                      ).deleteEvent(event.id);
+                      showDeleteBottomSheet(context);
                     },
                     child: Icon(
                       Icons.delete_outline,
@@ -136,6 +133,86 @@ class EventItem extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  void showDeleteBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.35,
+      ),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(25),
+          bottom: Radius.circular(25),
+        ),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.all(30),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+
+            children: [
+              /// Title
+              const Text(
+                "Delete",
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+
+              const SizedBox(height: 15),
+
+              /// Description
+              const Text(
+                "Are you sure you want to delete this event?",
+                style: TextStyle(fontSize: 16),
+              ),
+
+              const SizedBox(height: 25),
+
+              /// Buttons
+              Row(
+                children: [
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.grey.shade300,
+                      ),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: const Text(
+                        "Cancel",
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(width: 15),
+
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppTheme.red,
+                      ),
+                      onPressed: () {
+                        Provider.of<EventsProvider>(
+                          context,
+                          listen: false,
+                        ).deleteEvent(event.id);
+                        Navigator.pop(context);
+                      },
+                      child: const Text("Delete", style: TextStyle(color: Colors.white)),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

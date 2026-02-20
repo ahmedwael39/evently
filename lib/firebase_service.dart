@@ -8,13 +8,17 @@ import 'package:google_sign_in/google_sign_in.dart';
 class FirebaseService {
   // ----------------- COLLECTIONS -----------------
   static CollectionReference<EventModel> getEventsCollection() =>
-      FirebaseFirestore.instance.collection('events').withConverter<EventModel>(
+      FirebaseFirestore.instance
+          .collection('events')
+          .withConverter<EventModel>(
             fromFirestore: (doc, _) => EventModel.fromJson(doc.data()!),
             toFirestore: (event, _) => event.toJson(),
           );
 
   static CollectionReference<UserModel> getUsersCollection() =>
-      FirebaseFirestore.instance.collection('users').withConverter<UserModel>(
+      FirebaseFirestore.instance
+          .collection('users')
+          .withConverter<UserModel>(
             fromFirestore: (doc, _) => UserModel.fromJson(doc.data()!),
             toFirestore: (user, _) => user.toJson(),
           );
@@ -73,11 +77,14 @@ class FirebaseService {
     required String email,
     required String password,
   }) async {
-    final credential = await FirebaseAuth.instance
-        .signInWithEmailAndPassword(email: email, password: password);
+    final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
 
-    final docSnapshot =
-        await getUsersCollection().doc(credential.user!.uid).get();
+    final docSnapshot = await getUsersCollection()
+        .doc(credential.user!.uid)
+        .get();
 
     if (!docSnapshot.exists || docSnapshot.data() == null) return null;
     return docSnapshot.data();
@@ -90,51 +97,48 @@ class FirebaseService {
   }
 
   // ----------------- ADD/REMOVE FAVORITES SAFE -----------------
- static Future<void> addEventToFavorites(String eventId) async {
-  final user = getCurrentUser();
-  if (user == null) return;
+  static Future<void> addEventToFavorites(String eventId) async {
+    final user = getCurrentUser();
+    if (user == null) return;
 
-  final userDoc = getUsersCollection().doc(user.uid);
-  final snapshot = await userDoc.get();
-  UserModel? currentUser = snapshot.data();
+    final userDoc = getUsersCollection().doc(user.uid);
+    final snapshot = await userDoc.get();
+    UserModel? currentUser = snapshot.data();
 
-  if (currentUser == null) return;
+    if (currentUser == null) return;
 
-  // عمل نسخة جديدة مع إضافة الـ eventId
-  final updatedUser = UserModel(
-    id: currentUser.id,
-    name: currentUser.name,
-    email: currentUser.email,
-    favouriteEventsIds: [
-      ...currentUser.favouriteEventsIds,
-      eventId,
-    ],
-  );
+    // عمل نسخة جديدة مع إضافة الـ eventId
+    final updatedUser = UserModel(
+      id: currentUser.id,
+      name: currentUser.name,
+      email: currentUser.email,
+      favouriteEventsIds: [...currentUser.favouriteEventsIds, eventId],
+    );
 
-  await userDoc.set(updatedUser);
-}
+    await userDoc.set(updatedUser);
+  }
 
- static Future<void> removeEventFromFavorites(String eventId) async {
-  final user = getCurrentUser();
-  if (user == null) return;
+  static Future<void> removeEventFromFavorites(String eventId) async {
+    final user = getCurrentUser();
+    if (user == null) return;
 
-  final userDoc = getUsersCollection().doc(user.uid);
-  final snapshot = await userDoc.get();
-  UserModel? currentUser = snapshot.data();
+    final userDoc = getUsersCollection().doc(user.uid);
+    final snapshot = await userDoc.get();
+    UserModel? currentUser = snapshot.data();
 
-  if (currentUser == null) return;
+    if (currentUser == null) return;
 
-  final updatedUser = UserModel(
-    id: currentUser.id,
-    name: currentUser.name,
-    email: currentUser.email,
-    favouriteEventsIds: currentUser.favouriteEventsIds
-        .where((id) => id != eventId)
-        .toList(),
-  );
+    final updatedUser = UserModel(
+      id: currentUser.id,
+      name: currentUser.name,
+      email: currentUser.email,
+      favouriteEventsIds: currentUser.favouriteEventsIds
+          .where((id) => id != eventId)
+          .toList(),
+    );
 
-  await userDoc.set(updatedUser);
-}
+    await userDoc.set(updatedUser);
+  }
 
   // ----------------- GOOGLE SIGN-IN SAFE -----------------
   static Future<UserModel?> signInWithGoogle() async {
@@ -152,8 +156,9 @@ class FirebaseService {
         idToken: googleAuth.idToken,
       );
 
-      final userCredential =
-          await FirebaseAuth.instance.signInWithCredential(credential);
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(
+        credential,
+      );
       final uid = userCredential.user!.uid;
 
       final usersCollection = getUsersCollection();
@@ -178,24 +183,32 @@ class FirebaseService {
       return null;
     }
   }
+
   static Future<void> deleteEvent(String eventId) async {
-  await getEventsCollection().doc(eventId).delete();
-}
-static Future<void> deleteAccount() async {
-  final uid = FirebaseAuth.instance.currentUser!.uid;
-
-  // مسح بيانات اليوزر من Firestore
-  await getUsersCollection().doc(uid).delete();
-
-  // مسح الـ events بتاعته
-  final events = await getEventsCollection()
-      .where('userId', isEqualTo: uid)
-      .get();
-  for (var doc in events.docs) {
-    await doc.reference.delete();
+    await getEventsCollection().doc(eventId).delete();
   }
 
-  // مسح الحساب من Firebase Auth
-  await FirebaseAuth.instance.currentUser!.delete();
+  static Future<void> deleteAccount() async {
+  try {
+    final user = FirebaseAuth.instance.currentUser!;
+    final uid = user.uid;
+
+    // مسح الـ events
+    final events = await getEventsCollection()
+        .where('userId', isEqualTo: uid)
+        .get();
+    for (var doc in events.docs) {
+      await doc.reference.delete();
+    }
+
+    // مسح اليوزر من Firestore
+    await getUsersCollection().doc(uid).delete();
+
+    // مسح الحساب
+    await user.delete();
+
+  } catch (e) {
+    UIUtils.showErrorMessage(e.toString());
+  }
 }
 }

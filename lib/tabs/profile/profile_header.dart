@@ -34,12 +34,14 @@ class ProfileHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  userProvider.currentUser!.name,
+                  // ignore: dead_null_aware_expression
+                  userProvider.currentUser!.name ?? 'Guest',
                   style: textTheme.headlineSmall,
                 ),
                 SizedBox(height: 10),
                 Text(
-                  userProvider.currentUser!.email,
+                  // ignore: dead_null_aware_expression
+                  userProvider.currentUser!.email ?? 'No email',
                   style: textTheme.titleMedium!.copyWith(color: AppTheme.white),
                 ),
               ],
