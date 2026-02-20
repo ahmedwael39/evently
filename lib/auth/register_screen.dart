@@ -4,6 +4,7 @@ import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
 import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/models/user_model.dart';
+import 'package:evently/provider/events_provider.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:evently/ui_utils.dart';
 import 'package:evently/widget/default_elevated_button.dart';
@@ -22,7 +23,6 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   TextEditingController emailcontroller = TextEditingController();
@@ -94,7 +94,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   SizedBox(height: 24),
                   DefaultElevatedButton(
                     label: AppLocalizations.of(context)!.createAccount,
-                    onPressed: register,
+                    onPressed: () async {
+                      final eventsProvider = Provider.of<EventsProvider>(
+                        context,
+                        listen: false,
+                      );
+                      await eventsProvider.getEvents();
+                      register();
+                    },
                   ),
                   const SizedBox(height: 16),
 
@@ -134,7 +141,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   /// Google Login
                   InkWell(
-                    onTap: () {
+                    onTap: () async {
+                      final eventsProvider = Provider.of<EventsProvider>(
+                        context,
+                        listen: false,
+                      );
+                      await eventsProvider.getEvents();
                       createwithgoogle();
                     },
                     child: Container(
@@ -169,21 +181,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  void createwithgoogle() async{
-     UserModel? user =
-      await FirebaseService.signInWithGoogle();
+  void createwithgoogle() async {
+    UserModel? user = await FirebaseService.signInWithGoogle();
 
-  if (user != null) {
-    Provider.of<UserProvider>(
-      // ignore: use_build_context_synchronously
-      context,
-      listen: false,
-    ).updateCurrentUser(user);
-
-    Navigator.pushReplacementNamed(
+    if (user != null) {
+      Provider.of<UserProvider>(
         // ignore: use_build_context_synchronously
-        context, HomeScreen.routeName);
-  }
+        context,
+        listen: false,
+      ).updateCurrentUser(user);
+
+      Navigator.pushReplacementNamed(
+        // ignore: use_build_context_synchronously
+        context,
+        HomeScreen.routeName,
+      );
+    }
   }
 
   void register() {

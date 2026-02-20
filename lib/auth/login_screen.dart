@@ -4,6 +4,7 @@ import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
 import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/models/user_model.dart';
+import 'package:evently/provider/events_provider.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:evently/ui_utils.dart';
 import 'package:evently/widget/default_elevated_button.dart';
@@ -81,7 +82,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   SizedBox(height: 24),
                   DefaultElevatedButton(
                     label: AppLocalizations.of(context)!.login,
-                    onPressed: login,
+                    onPressed: () async{
+                       final eventsProvider = Provider.of<EventsProvider>(
+                        context,
+                        listen: false,
+                      );
+                      await eventsProvider.getEvents();
+                      login();
+                    },
                   ),
 
                   const SizedBox(height: 16),
@@ -128,11 +136,17 @@ class _LoginScreenState extends State<LoginScreen> {
                           await FirebaseService.signInWithGoogle();
 
                       if (user != null) {
+                         final eventsProvider = Provider.of<EventsProvider>(
+                          // ignore: use_build_context_synchronously
+                          context,
+                          listen: false,
+                        );
                         Provider.of<UserProvider>(
                           // ignore: use_build_context_synchronously
                           context,
                           listen: false,
                         ).updateCurrentUser(user);
+                         await eventsProvider.getEvents();
 
                         Navigator.pushReplacementNamed(
                           // ignore: use_build_context_synchronously
