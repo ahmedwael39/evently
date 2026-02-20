@@ -166,7 +166,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(width: 10),
                           Text(
                             'Login With Google',
-                            style: Theme.of(context).textTheme.titleLarge,
+                          style: TextStyle(
+                              color: AppTheme.primary,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ],
                       ),

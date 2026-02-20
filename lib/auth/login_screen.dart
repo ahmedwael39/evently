@@ -1,5 +1,5 @@
 import 'package:evently/app_theme.dart';
-
+import 'package:evently/auth/forget_password.dart';
 import 'package:evently/auth/register_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
@@ -80,7 +80,18 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                     isPassword: true,
                   ),
-
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButton(
+                        onPressed: () => Navigator.pushNamed(
+                          context,
+                          ForgetPassword.routeName,
+                        ),
+                        child: Text('Forget Password?'),
+                      ),
+                    ],
+                  ),
                   SizedBox(height: 5),
                   DefaultElevatedButton(
                     label: AppLocalizations.of(context)!.login,
@@ -174,7 +185,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           const SizedBox(width: 10),
                           Text(
                             'Login With Google',
-                            style: Theme.of(context).textTheme.titleLarge,
+                            style: TextStyle(
+                              color: AppTheme.primary,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ],
                       ),
